@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pnpm add:*)",
+      "Bash(npx convex dev:*)",
+      "Bash(cat:*)",
+      "Bash(npx tsc:*)",
+      "WebFetch(domain:tanstack.com)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
