@@ -3,6 +3,7 @@ import tseslint from "typescript-eslint";
 import reactPlugin from "eslint-plugin-react";
 import reactHooksPlugin from "eslint-plugin-react-hooks";
 import prettierConfig from "eslint-config-prettier";
+import convexPlugin from "@convex-dev/eslint-plugin";
 
 export default tseslint.config(
   eslint.configs.recommended,
@@ -53,24 +54,25 @@ export default tseslint.config(
       "no-console": ["warn", { allow: ["warn", "error"] }],
     },
   },
-  {
-    // Disable unsafe-* rules for files using Convex API
-    // These types are generated at deployment time via `npx convex dev`
-    files: [
-      "convex/**/*.ts",
-      "src/routes/**/*.tsx",
-      "src/components/**/*.tsx",
-      "tests/**/*.{ts,tsx}",
-    ],
-    rules: {
-      "@typescript-eslint/no-unsafe-assignment": "off",
-      "@typescript-eslint/no-unsafe-member-access": "off",
-      "@typescript-eslint/no-unsafe-call": "off",
-      "@typescript-eslint/no-unsafe-return": "off",
-      "@typescript-eslint/no-unsafe-argument": "off",
-      "@typescript-eslint/no-redundant-type-constituents": "off",
-    },
-  },
+  // {
+  //   // Disable unsafe-* rules for files using Convex API
+  //   // These types are generated at deployment time via `npx convex dev`
+  //   files: [
+  //     "convex/**/*.ts",
+  //     "src/routes/**/*.tsx",
+  //     "src/components/**/*.tsx",
+  //     "tests/**/*.{ts,tsx}",
+  //   ],
+  //   rules: {
+  //     "@typescript-eslint/no-unsafe-assignment": "off",
+  //     "@typescript-eslint/no-unsafe-member-access": "off",
+  //     "@typescript-eslint/no-unsafe-call": "off",
+  //     "@typescript-eslint/no-unsafe-return": "off",
+  //     "@typescript-eslint/no-unsafe-argument": "off",
+  //     "@typescript-eslint/no-redundant-type-constituents": "off",
+  //   },
+  // },
+  ...convexPlugin.configs.recommended,
   {
     ignores: [
       "node_modules/**",
