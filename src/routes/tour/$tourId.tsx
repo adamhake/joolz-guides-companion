@@ -1,23 +1,25 @@
+import { Header } from "@/components/layout/Header";
+import { MobileDetector } from "@/components/layout/MobileDetector";
+import {
+  AnimatedPath,
+  calculateBounds,
+  CurrentPositionMarker,
+  StopMarker,
+  TourMap,
+} from "@/components/map";
+import { interpolatePosition } from "@/components/map/AnimatedPath";
+import { StopDrawer } from "@/components/tour/StopDrawer";
+import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
+import { TimestampDisplay } from "@/components/video/TimestampDisplay";
+import { YouTubePlayer } from "@/components/video/YouTubePlayer";
+import { useVideoSync } from "@/hooks/useVideoSync";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "convex/react";
+import { Pencil, Smartphone } from "lucide-react";
 import { useMemo, useState } from "react";
 import { api } from "../../../convex/_generated/api";
 import { Id } from "../../../convex/_generated/dataModel";
-import { Header } from "@/components/layout/Header";
-import { Skeleton } from "@/components/ui/skeleton";
-import { Button } from "@/components/ui/button";
-import {
-  TourMap,
-  StopMarker,
-  AnimatedPath,
-  CurrentPositionMarker,
-  calculateBounds,
-} from "@/components/map";
-import { interpolatePosition } from "@/components/map/AnimatedPath";
-import { YouTubePlayer } from "@/components/video/YouTubePlayer";
-import { TimestampDisplay } from "@/components/video/TimestampDisplay";
-import { useVideoSync } from "@/hooks/useVideoSync";
-import { Smartphone } from "lucide-react";
 import type { StopCategory } from "../../../convex/types";
 
 export const Route = createFileRoute("/tour/$tourId")({
@@ -30,6 +32,7 @@ function TourViewerPage() {
     id: tourId as Id<"tours">,
   });
   const [selectedStopId, setSelectedStopId] = useState<string | null>(null);
+  const [drawerStopId, setDrawerStopId] = useState<string | null>(null);
 
   // Video sync state
   const {
@@ -111,16 +114,29 @@ function TourViewerPage() {
     timestamp: p.timestamp,
   }));
 
-  // Handle clicking on a stop - seek to that point in the video
-  const handleStopClick = (stopId: string, timestamp: number) => {
+  // Handle clicking on a stop - open drawer (no auto-seek)
+  const handleStopClick = (stopId: string) => {
     setSelectedStopId(selectedStopId === stopId ? null : stopId);
-    // Optionally seek to the stop's timestamp
+    setDrawerStopId(stopId);
+  };
+
+  // Handle seeking to stop from drawer
+  const handleSeekToStop = (timestamp: number) => {
     seekTo(timestamp);
   };
+
+  // Handle closing drawer
+  const handleCloseDrawer = () => {
+    setDrawerStopId(null);
+  };
+
+  // Get the stop to show in drawer
+  const drawerStop = stops.find((s) => s._id === drawerStopId) ?? null;
 
   return (
     <div className="min-h-screen bg-background">
       <Header />
+      <MobileDetector tourId={tourId} />
       <main className="container mx-auto px-4 py-4">
         <div className="flex items-center justify-between mb-4">
           <div>
@@ -131,12 +147,20 @@ function TourViewerPage() {
               </p>
             )}
           </div>
-          <Link to="/tour/$tourId/companion" params={{ tourId }}>
-            <Button variant="outline" size="sm">
-              <Smartphone className="w-4 h-4 mr-2" />
-              Companion Mode
-            </Button>
-          </Link>
+          <div className="flex gap-2">
+            <Link to="/edit/$tourId" params={{ tourId }}>
+              <Button variant="outline" size="sm">
+                <Pencil className="w-4 h-4 mr-2" />
+                Edit Tour
+              </Button>
+            </Link>
+            <Link to="/tour/$tourId/companion" params={{ tourId }}>
+              <Button variant="outline" size="sm">
+                <Smartphone className="w-4 h-4 mr-2" />
+                Companion Mode
+              </Button>
+            </Link>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 h-[calc(100vh-200px)]">
@@ -149,7 +173,7 @@ function TourViewerPage() {
               onDurationChange={handleDurationChange}
               onPlayStateChange={handlePlayStateChange}
               onReady={handleReady}
-              className="flex-1"
+              className="aspect-video"
             />
             <TimestampDisplay
               currentTime={currentTime}
@@ -191,13 +215,21 @@ function TourViewerPage() {
                   index={index + 1}
                   isActive={activeStopId === stop._id}
                   isSelected={selectedStopId === stop._id}
-                  onClick={() => handleStopClick(stop._id, stop.timestamp)}
+                  onClick={() => handleStopClick(stop._id)}
                 />
               ))}
             </TourMap>
           </div>
         </div>
       </main>
+
+      {/* Stop Information Drawer */}
+      <StopDrawer
+        stop={drawerStop as Parameters<typeof StopDrawer>[0]["stop"]}
+        isOpen={drawerStopId !== null}
+        onClose={handleCloseDrawer}
+        onSeekToStop={handleSeekToStop}
+      />
     </div>
   );
 }

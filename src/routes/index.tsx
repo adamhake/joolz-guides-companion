@@ -1,7 +1,6 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { useQuery } from "convex/react";
-import { api } from "../../convex/_generated/api";
 import { Header } from "@/components/layout/Header";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -9,10 +8,11 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Button } from "@/components/ui/button";
-import { MapPin, Clock, Plus } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useQuery } from "convex/react";
+import { Clock, MapPin, Plus } from "lucide-react";
+import { api } from "../../convex/_generated/api";
 
 export const Route = createFileRoute("/")({
   component: HomePage,
@@ -35,13 +35,21 @@ function HomePage() {
       <Header />
       <main className="container mx-auto px-4 py-8">
         {/* Page Header */}
-        <div className="mb-8">
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 tracking-tight">
-            Walking Tours
-          </h1>
-          <p className="text-gray-600 mt-2 text-lg">
-            Explore London's history through guided walking tours
-          </p>
+        <div className="flex items-start justify-between mb-8">
+          <div>
+            <h1 className="font-sans text-3xl md:text-4xl font-bold text-gray-900 tracking-tight">
+              Walking Tours
+            </h1>
+            <p className="text-gray-600 mt-2 text-lg">
+              Explore London's history through guided walking tours
+            </p>
+          </div>
+          <Button asChild>
+            <Link to="/edit">
+              <Plus className="w-4 h-4" />
+              New Tour
+            </Link>
+          </Button>
         </div>
 
         {/* Loading State */}
@@ -97,17 +105,14 @@ function HomePage() {
                 <Card className="group overflow-hidden hover:shadow-lg transition-all duration-300 cursor-pointer h-full">
                   {/* Thumbnail */}
                   <div className="aspect-video relative overflow-hidden bg-gray-100">
-                    {tour.thumbnailUrl ? (
-                      <img
-                        src={tour.thumbnailUrl}
-                        alt=""
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-blue-50 to-gray-100">
-                        <MapPin className="h-12 w-12 text-blue-300" />
-                      </div>
-                    )}
+                    <img
+                      src={
+                        tour.thumbnailUrl ||
+                        `https://img.youtube.com/vi/${tour.youtubeVideoId}/mqdefault.jpg`
+                      }
+                      alt=""
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
                     {/* Duration badge */}
                     {tour.durationSeconds && (
                       <div className="absolute bottom-2 right-2 bg-black/75 text-white text-xs px-2 py-1 rounded flex items-center gap-1">
