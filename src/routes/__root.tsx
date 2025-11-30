@@ -1,16 +1,17 @@
+import { TanStackDevtools } from "@tanstack/react-devtools";
 import {
-  HeadContent,
-  Scripts,
   createRootRoute,
+  HeadContent,
   Outlet,
+  Scripts,
 } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
-import { TanStackDevtools } from "@tanstack/react-devtools";
 import { ConvexProvider, ConvexReactClient } from "convex/react";
 
+import { clientEnv } from "@/config/env";
 import appCss from "../styles.css?url";
 
-const convex = new ConvexReactClient(import.meta.env.VITE_CONVEX_URL as string);
+const convex = new ConvexReactClient(clientEnv.VITE_CONVEX_URL);
 
 export const Route = createRootRoute({
   head: () => ({
@@ -28,8 +29,14 @@ export const Route = createRootRoute({
     ],
     links: [
       {
+        rel: "preload",
+        href: appCss,
+        as: "style",
+      },
+      {
         rel: "stylesheet",
         href: appCss,
+        suppressHydrationWarning: true,
       },
       {
         rel: "stylesheet",
@@ -43,20 +50,22 @@ export const Route = createRootRoute({
 
 function RootComponent() {
   return (
-    <ConvexProvider client={convex}>
-      <Outlet />
-      <TanStackDevtools
-        config={{
-          position: "bottom-right",
-        }}
-        plugins={[
-          {
-            name: "Tanstack Router",
-            render: <TanStackRouterDevtoolsPanel />,
-          },
-        ]}
-      />
-    </ConvexProvider>
+    <RootDocument>
+      <ConvexProvider client={convex}>
+        <Outlet />
+        <TanStackDevtools
+          config={{
+            position: "bottom-right",
+          }}
+          plugins={[
+            {
+              name: "Tanstack Router",
+              render: <TanStackRouterDevtoolsPanel />,
+            },
+          ]}
+        />
+      </ConvexProvider>
+    </RootDocument>
   );
 }
 
@@ -66,7 +75,7 @@ export function RootDocument({ children }: { children: React.ReactNode }) {
       <head>
         <HeadContent />
       </head>
-      <body>
+      <body suppressHydrationWarning>
         {children}
         <Scripts />
       </body>

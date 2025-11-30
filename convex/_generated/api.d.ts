@@ -8,6 +8,11 @@
  * @module
  */
 
+import type * as analysis from "../analysis.js";
+import type * as analysisJobs from "../analysisJobs.js";
+import type * as lib_claude from "../lib/claude.js";
+import type * as lib_geocode from "../lib/geocode.js";
+import type * as lib_youtubeTranscript from "../lib/youtubeTranscript.js";
 import type * as pathPoints from "../pathPoints.js";
 import type * as seed from "../seed.js";
 import type * as stops from "../stops.js";
@@ -21,6 +26,11 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  analysis: typeof analysis;
+  analysisJobs: typeof analysisJobs;
+  "lib/claude": typeof lib_claude;
+  "lib/geocode": typeof lib_geocode;
+  "lib/youtubeTranscript": typeof lib_youtubeTranscript;
   pathPoints: typeof pathPoints;
   seed: typeof seed;
   stops: typeof stops;

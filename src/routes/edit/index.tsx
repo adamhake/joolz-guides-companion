@@ -10,7 +10,8 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { useForm } from "@tanstack/react-form-start";
+import { extractVideoId } from "@/lib/youtube";
+import { useForm } from "@tanstack/react-form";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useMutation } from "convex/react";
 import { useState } from "react";
@@ -19,22 +20,6 @@ import { api } from "../../../convex/_generated/api";
 export const Route = createFileRoute("/edit/")({
   component: CreateTourPage,
 });
-
-// Extract video ID from YouTube URL
-function extractVideoId(url: string): string | null {
-  const patterns = [
-    /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([^&\n?#]+)/,
-    /^[a-zA-Z0-9_-]{11}$/, // Direct video ID
-  ];
-
-  for (const pattern of patterns) {
-    const match = url.match(pattern);
-    if (match) {
-      return match[1] || match[0];
-    }
-  }
-  return null;
-}
 
 function CreateTourPage() {
   const navigate = useNavigate();

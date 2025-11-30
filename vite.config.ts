@@ -7,6 +7,9 @@ import { defineConfig } from "vite";
 import viteTsConfigPaths from "vite-tsconfig-paths";
 
 const config = defineConfig({
+  optimizeDeps: {
+    include: ["use-sync-external-store/shim/with-selector"],
+  },
   plugins: [
     devtools(),
     // this is the plugin that enables path aliases
@@ -14,9 +17,11 @@ const config = defineConfig({
       projects: ["./tsconfig.json"],
     }),
     tailwindcss(),
+    netlify({
+      edgeSSR: true,
+    }),
     tanstackStart(),
     viteReact(),
-    netlify(),
   ],
 });
 

@@ -1,13 +1,14 @@
-import { useRef, useCallback, useState, useEffect } from "react";
-import Map, { NavigationControl, type MapRef } from "react-map-gl/mapbox";
+import { clientEnv } from "@/config/env";
 import {
-  MAP_STYLE,
   DEFAULT_CENTER,
   DEFAULT_ZOOM,
   FIT_BOUNDS_PADDING,
+  MAP_STYLE,
 } from "@/lib/map-config";
 import type { LngLatBoundsLike } from "mapbox-gl";
 import "mapbox-gl/dist/mapbox-gl.css";
+import { useCallback, useEffect, useRef, useState } from "react";
+import Map, { NavigationControl, type MapRef } from "react-map-gl/mapbox";
 
 interface Coordinate {
   lat: number;
@@ -71,7 +72,7 @@ export function TourMap({
     <div className={className} style={{ width: "100%", height: "100%" }}>
       <Map
         ref={mapRef}
-        mapboxAccessToken={import.meta.env.VITE_MAPBOX_TOKEN}
+        mapboxAccessToken={clientEnv.VITE_MAPBOX_TOKEN}
         initialViewState={{
           longitude: center?.lng ?? DEFAULT_CENTER[0],
           latitude: center?.lat ?? DEFAULT_CENTER[1],
