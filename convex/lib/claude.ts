@@ -78,8 +78,8 @@ export async function analyzeTranscript(
     if (!jsonMatch) {
       throw new Error("No JSON found in response");
     }
-    parsed = JSON.parse(jsonMatch[0]);
-  } catch (parseError) {
+    parsed = JSON.parse(jsonMatch[0]) as { locations: AILocationResult[] };
+  } catch {
     console.error("Failed to parse Claude response:", content.text);
     throw new Error("Failed to parse AI response as JSON");
   }

@@ -145,17 +145,25 @@ export function SuggestionReviewList({ jobId }: SuggestionReviewListProps) {
 
           {/* Bulk Actions */}
           <div className="flex flex-wrap gap-2">
-            <Button variant="outline" size="sm" onClick={handleApproveAll}>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => void handleApproveAll()}
+            >
               <Check className="h-4 w-4 mr-1" />
               Approve All
             </Button>
-            <Button variant="outline" size="sm" onClick={handleRejectAll}>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => void handleRejectAll()}
+            >
               <X className="h-4 w-4 mr-1" />
               Reject All
             </Button>
             <div className="flex-1" />
             <Button
-              onClick={handleCommit}
+              onClick={() => void handleCommit()}
               disabled={!hasApproved || isCommitting}
               className="bg-green-600 hover:bg-green-700"
             >
@@ -191,7 +199,7 @@ export function SuggestionReviewList({ jobId }: SuggestionReviewListProps) {
             <SuggestionCard
               key={suggestion.id}
               suggestion={suggestion}
-              onUpdateReview={handleUpdateReview}
+              onUpdateReview={(...args) => void handleUpdateReview(...args)}
             />
           ))}
         </div>
@@ -213,7 +221,7 @@ export function SuggestionReviewList({ jobId }: SuggestionReviewListProps) {
               <SuggestionCard
                 key={suggestion.id}
                 suggestion={suggestion}
-                onUpdateReview={handleUpdateReview}
+                onUpdateReview={(...args) => void handleUpdateReview(...args)}
               />
             ))}
         </div>
@@ -235,7 +243,7 @@ export function SuggestionReviewList({ jobId }: SuggestionReviewListProps) {
               <SuggestionCard
                 key={suggestion.id}
                 suggestion={suggestion}
-                onUpdateReview={handleUpdateReview}
+                onUpdateReview={(...args) => void handleUpdateReview(...args)}
               />
             ))}
         </div>

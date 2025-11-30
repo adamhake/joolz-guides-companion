@@ -9,6 +9,19 @@ const LONDON_CENTER = { lng: -0.127, lat: 51.507 };
 const MAPBOX_GEOCODING_URL =
   "https://api.mapbox.com/geocoding/v5/mapbox.places";
 
+interface MapboxFeature {
+  center: [number, number];
+  relevance: number;
+  text: string;
+  place_name: string;
+  [key: string]: unknown;
+}
+
+interface MapboxResponse {
+  features: MapboxFeature[];
+  [key: string]: unknown;
+}
+
 export interface GeocodeResult {
   lat: number;
   lng: number;
@@ -57,7 +70,7 @@ export async function geocodeLocation(
       return null;
     }
 
-    const data = await response.json();
+    const data = (await response.json()) as MapboxResponse;
 
     if (!data.features || data.features.length === 0) {
       return null;
@@ -78,7 +91,7 @@ export async function geocodeLocation(
     // Get alternatives (excluding the primary result)
     const alternatives: AlternativeLocation[] = data.features
       .slice(1, 4)
-      .map((f: { center: number[]; place_name: string }) => ({
+      .map((f) => ({
         lat: f.center[1],
         lng: f.center[0],
         name: f.place_name,

@@ -5,7 +5,16 @@
       "Bash(npx convex dev:*)",
       "Bash(cat:*)",
       "Bash(npx tsc:*)",
-      "WebFetch(domain:tanstack.com)"
+      "WebFetch(domain:tanstack.com)",
+      "Bash(find:*)",
+      "Bash(pnpm why:*)",
+      "Bash(pnpm test:*)",
+      "Bash(pnpm dlx shadcn@latest add radio-group:*)",
+      "Bash(pnpm build:*)",
+      "Bash(pnpm lint:*)",
+      "Bash(pnpm format:*)",
+      "Bash(npx prettier:*)",
+      "Bash(git add:*)"
     ],
     "deny": [],
     "ask": []

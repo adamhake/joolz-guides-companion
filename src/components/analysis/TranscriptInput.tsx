@@ -63,7 +63,7 @@ export function TranscriptInput({
               Back
             </Button>
             <Button
-              onClick={handleManualSubmit}
+              onClick={() => void handleManualSubmit()}
               disabled={isLoading || !manualTranscript.trim()}
             >
               {isLoading ? (
@@ -94,7 +94,7 @@ export function TranscriptInput({
         <div className="grid gap-4 sm:grid-cols-2">
           {/* Auto-fetch option */}
           <button
-            onClick={onAutoFetch}
+            onClick={() => void onAutoFetch()}
             disabled={isLoading}
             className="flex flex-col items-center gap-3 p-6 rounded-lg border-2 border-dashed hover:border-primary hover:bg-accent/50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >

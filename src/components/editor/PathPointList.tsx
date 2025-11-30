@@ -91,7 +91,7 @@ export function PathPointList({
     <DndContext
       sensors={sensors}
       collisionDetection={closestCenter}
-      onDragEnd={handleDragEnd}
+      onDragEnd={(e) => void handleDragEnd(e)}
     >
       <SortableContext
         items={pathPoints.map((p) => p._id)}
@@ -103,7 +103,7 @@ export function PathPointList({
               key={point._id}
               pathPoint={point}
               stop={getStopForPoint(point)}
-              onDelete={handleDelete}
+              onDelete={(id) => void handleDelete(id)}
               onEditStop={onEditStop}
             />
           ))}

@@ -7,6 +7,7 @@ interface ImportMetaEnv {
   readonly VITE_MAPBOX_TOKEN: string;
 }
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 interface ImportMeta {
   readonly env: ImportMetaEnv;
 }

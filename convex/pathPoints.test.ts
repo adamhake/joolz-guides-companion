@@ -68,6 +68,7 @@ describe("pathPoints", () => {
 
       await expect(
         t.mutation(api.pathPoints.add, {
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment
           tourId: "invalid_id" as any,
           lat: 51.5074,
           lng: -0.1278,

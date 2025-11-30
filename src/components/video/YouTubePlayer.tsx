@@ -1,16 +1,13 @@
+import { cn } from "@/lib/utils";
 import {
-  useRef,
+  forwardRef,
+  useCallback,
   useEffect,
   useImperativeHandle,
-  forwardRef,
+  useRef,
   useState,
-  useCallback,
 } from "react";
-import YouTube, {
-  YouTubeEvent,
-  YouTubePlayer as YTPlayer,
-} from "react-youtube";
-import { cn } from "@/lib/utils";
+import YouTube, { YouTubeEvent } from "react-youtube";
 
 export interface YouTubePlayerHandle {
   seekTo: (seconds: number) => void;
@@ -45,7 +42,7 @@ export const YouTubePlayer = forwardRef<
   },
   ref
 ) {
-  const playerRef = useRef<YTPlayer | null>(null);
+  const playerRef = useRef<YT.Player | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isReady, setIsReady] = useState(false);
 
@@ -68,11 +65,11 @@ export const YouTubePlayer = forwardRef<
   // Handle player ready
   const handleReady = useCallback(
     (event: YouTubeEvent) => {
-      playerRef.current = event.target;
+      playerRef.current = event.target as YT.Player;
       setIsReady(true);
 
       // Get and report duration
-      const duration = event.target.getDuration();
+      const duration = playerRef.current.getDuration();
       if (duration && onDurationChange) {
         onDurationChange(duration);
       }
@@ -84,7 +81,7 @@ export const YouTubePlayer = forwardRef<
 
   // Handle play state changes
   const handleStateChange = useCallback(
-    (event: YouTubeEvent) => {
+    (event: YouTubeEvent<number>) => {
       // YouTube Player States:
       // -1 (unstarted), 0 (ended), 1 (playing), 2 (paused), 3 (buffering), 5 (video cued)
       const state = event.data;
